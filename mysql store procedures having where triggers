@@ -1,0 +1,142 @@
+SELECT city_name, MAX(salary) AS max_salary
+FROM details
+GROUP BY city_name
+ORDER BY max_salary DESC;
+
+
+SELECT city_name, AVG(salary) AS average_salary
+FROM details
+GROUP BY city_name
+ORDER BY average_salary DESC;
+
+01) WHERE Clause
+Definition:
+WHERE clause ka use rows ko filter karne ke liye hota hai before grouping.
+Yani jab table me data aata hai, to sabse pehle WHERE condition check hoti hai.
+
+Example:
+SELECT * FROM employees WHERE salary > 25000;
+
+02️) HAVING Clause
+Definition:
+HAVING clause ka use aggregate functions (SUM, AVG, MAX, etc.) ke sath
+groups ko filter karne ke liye hota hai.
+Yani jab grouping ho jaye (GROUP BY ke baad), tab HAVING lagta hai.
+
+Example:
+SELECT department, MAX(salary) AS max_salary  FROM employees GROUP BY department HAVING MAX(salary) > 25000;
+
+
+03️) GROUP BY Clause
+Definition:
+GROUP BY ka use similar values ko group karne ke liye hota hai.
+Mostly aggregation ke sath use hota hai (SUM, COUNT, AVG, etc.).
+
+Example:
+SELECT department, COUNT(*) AS total_employees FROM employees GROUP BY department;
+
+04️) ORDER BY Clause
+Definition:
+ORDER BY ka use result ko ascending (ASC) ya descending (DESC) order me sort karne ke liye hota hai.
+
+Example:
+SELECT * FROM employees ORDER BY salary DESC;
+
+
+
+
+**************************************store procedures*********************************************
+DELIMITER $$
+
+CREATE PROCEDURE insert_details(
+    IN p_user_name VARCHAR(255),
+    IN p_city_name VARCHAR(255),
+    IN p_salary DECIMAL(10,2),
+    IN p_status ENUM('0','1')
+)
+BEGIN
+    INSERT INTO details (user_name, city_name, salary, status)
+    VALUES (p_user_name, p_city_name, p_salary, p_status);
+END$$
+
+DELIMITER ;
+# Call Example:
+CALL insert_details('Osama', 'Karachi', 25000, '1');
+
+
+# Get All Records Procedure 
+DELIMITER $$
+
+CREATE PROCEDURE get_all_details()
+BEGIN
+    SELECT * FROM details;
+END$$
+
+DELIMITER ;
+
+#Call Example:
+CALL get_all_details();
+
+
+# Get Records by City Procedure
+DELIMITER $$
+
+CREATE PROCEDURE get_details_by_city(
+    IN p_city_name VARCHAR(255)
+)
+BEGIN
+    SELECT * FROM details WHERE city_name = p_city_name;
+END$$
+
+DELIMITER ;
+
+#Call Example:
+CALL get_details_by_city('Karachi');
+
+# Update Salary by ID Procedure
+DELIMITER $$
+
+CREATE PROCEDURE update_salary_by_id(
+    IN p_id INT,
+    IN p_salary DECIMAL(10,2)
+)
+BEGIN
+    UPDATE details
+    SET salary = p_salary
+    WHERE id = p_id;
+END$$
+
+DELIMITER ;
+
+#Call Example:
+CALL update_salary_by_id(1, 30000);
+
+#Extra (Delete Record Procedure)
+DELIMITER $$
+
+CREATE PROCEDURE delete_details_by_id(
+    IN p_id INT
+)
+BEGIN
+    DELETE FROM details WHERE id = p_id;
+END$$
+
+DELIMITER ;
+
+# Call Example:
+CALL delete_details_by_id(1);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
